@@ -243,31 +243,7 @@ OrangePi_Zero login: root
 | System boot | Successful |
 | Custom application package | Successfully built |
 
-## 10. Development Roadmap
-
-- [x] ARM cross-compilation
-- [x] U-Boot and SPL
-- [x] Linux kernel configuration
-- [x] Device Tree fundamentals
-- [x] BusyBox and RootFS
-- [x] User-space applications
-- [x] Kernel modules
-- [x] Character device drivers
-- [x] Driver read/write operations
-- [x] IOCTL interface
-- [x] Buildroot system integration
-- [x] Custom Buildroot package development
-- [ ] Custom package runtime validation
-- [ ] Kernel module integration into Buildroot
-- [ ] Platform drivers
-- [ ] Device Tree matching
-- [ ] GPIO and MMIO
-- [ ] Interrupt handling
-- [ ] DMA and memory management
-- [ ] Linux Media Subsystem and V4L2
-- [ ] Embedded Linux porting to other SoC platforms
-
-## 11. References
+## 10. References
 
 - [Linux Kernel Documentation](https://docs.kernel.org/)
 - [U-Boot Documentation](https://docs.u-boot.org/)
