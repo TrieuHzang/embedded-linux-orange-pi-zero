@@ -1,0 +1,38 @@
+# Build artifacts
+*.o
+*.ko
+*.a
+*.so
+*.cmd
+*.mod
+*.mod.c
+*.mod.o
+Module.symvers
+modules.order
+
+# Firmware images
+*.bin
+*.img
+*.ext2
+*.ext4
+*.dtb
+zImage
+vmlinux
+System.map
+
+# Archives
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.bz2
+
+# Build directories
+build/
+build-*/
+output/
+output-*/
+dl/
+backup-sd-*/
+
+# IDE
+.vscode/

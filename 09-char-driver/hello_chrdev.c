@@ -1,0 +1,111 @@
+#include <linux/module.h>
+#include <linux/init.h>
+#include <linux/fs.h>
+#include <linux/cdev.h>
+#include <linux/device.h>
+#include <linux/err.h>
+
+static dev_t hello_dev;
+static struct cdev hello_cdev;
+static struct class *hello_class;
+
+static const char message[] = "Hello from Kernel Driver!\n";
+
+/* Xu ly open() */
+static int hello_open(struct inode *inode, struct file *file)
+{
+    pr_info("hello: device opened\n");
+    return nonseekable_open(inode, file);
+}
+
+/* Xu ly read() */
+static ssize_t hello_read(struct file *file,
+                          char __user *buf,
+                          size_t count,
+                          loff_t *ppos)
+{
+    return simple_read_from_buffer(buf, count, ppos,
+                                   message, sizeof(message) - 1);
+}
+
+/* Xu ly close() */
+static int hello_release(struct inode *inode, struct file *file)
+{
+    pr_info("hello: device closed\n");
+    return 0;
+}
+
+/* Bang cac ham giao tiep voi User Space */
+static const struct file_operations hello_fops = {
+    .owner   = THIS_MODULE,
+    .open    = hello_open,
+    .read    = hello_read,
+    .release = hello_release,
+};
+
+static int __init hello_init(void)
+{
+    int ret;
+    struct device *dev;
+
+    ret = alloc_chrdev_region(&hello_dev, 0, 1, "hello");
+
+    if (ret < 0)
+        return ret;
+
+    cdev_init(&hello_cdev, &hello_fops);
+    hello_cdev.owner = THIS_MODULE;
+
+    ret = cdev_add(&hello_cdev, hello_dev, 1);
+
+    if (ret < 0)
+        goto err_region;
+
+    hello_class = class_create("hello_lab");
+
+    if (IS_ERR(hello_class)) {
+        ret = PTR_ERR(hello_class);
+        goto err_cdev;
+    }
+
+    dev = device_create(hello_class, NULL,
+                        hello_dev, NULL, "hello");
+
+    if (IS_ERR(dev)) {
+        ret = PTR_ERR(dev);
+        goto err_class;
+    }
+
+    pr_info("hello: major=%u minor=%u\n",
+            MAJOR(hello_dev), MINOR(hello_dev));
+
+    return 0;
+
+err_class:
+    class_destroy(hello_class);
+
+err_cdev:
+    cdev_del(&hello_cdev);
+
+err_region:
+    unregister_chrdev_region(hello_dev, 1);
+
+    return ret;
+}
+
+static void __exit hello_exit(void)
+{
+    device_destroy(hello_class, hello_dev);
+    class_destroy(hello_class);
+    cdev_del(&hello_cdev);
+    unregister_chrdev_region(hello_dev, 1);
+
+    pr_info("hello: driver removed\n");
+}
+
+module_init(hello_init);
+module_exit(hello_exit);
+
+MODULE_LICENSE("GPL");
+MODULE_AUTHOR("Zang Ha");
+MODULE_DESCRIPTION("Hello Character Device Driver");

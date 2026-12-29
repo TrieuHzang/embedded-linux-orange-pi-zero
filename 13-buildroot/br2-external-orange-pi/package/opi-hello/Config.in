@@ -1,0 +1,4 @@
+config BR2_PACKAGE_OPI_HELLO
+    bool "opi-hello"
+    help
+      A simple C application for Orange Pi Zero.
