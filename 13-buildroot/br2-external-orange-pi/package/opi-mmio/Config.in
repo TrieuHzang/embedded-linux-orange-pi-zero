@@ -1,0 +1,5 @@
+config BR2_PACKAGE_OPI_MMIO
+    bool "opi-mmio"
+    depends on BR2_LINUX_KERNEL
+    help
+      Orange Pi read-only MMIO register access.

@@ -1,1 +1,9 @@
 source "$BR2_EXTERNAL_OPI_LAB_PATH/package/opi-hello/Config.in"
+
+source "$BR2_EXTERNAL_OPI_LAB_PATH/package/opi-ioctl/Config.in"
+
+source "$BR2_EXTERNAL_OPI_LAB_PATH/package/opi-platform/Config.in"
+
+source "$BR2_EXTERNAL_OPI_LAB_PATH/package/opi-mmio/Config.in"
+
+source "$BR2_EXTERNAL_OPI_LAB_PATH/package/opi-led/Config.in"

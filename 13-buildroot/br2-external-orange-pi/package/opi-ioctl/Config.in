@@ -1,0 +1,5 @@
+config BR2_PACKAGE_OPI_IOCTL
+    bool "opi-ioctl"
+    depends on BR2_LINUX_KERNEL
+    help
+      Orange Pi character device driver and IOCTL application.

@@ -1,0 +1,5 @@
+config BR2_PACKAGE_OPI_PLATFORM
+    bool "opi-platform"
+    depends on BR2_LINUX_KERNEL
+    help
+      Orange Pi Platform Driver Lab.

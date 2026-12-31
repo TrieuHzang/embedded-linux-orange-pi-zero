@@ -1,0 +1,5 @@
+config BR2_PACKAGE_OPI_LED
+    bool "opi-led"
+    depends on BR2_LINUX_KERNEL
+    help
+      Orange Pi LED trigger and workqueue lab.

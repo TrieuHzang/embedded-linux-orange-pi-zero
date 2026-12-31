@@ -1,0 +1,16 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target-path = "/";
+
+        __overlay__ {
+            opi-platform {
+                compatible = "opi-lab,virtual-device";
+                opi-lab,level = <75>;
+                status = "okay";
+            };
+        };
+    };
+};
